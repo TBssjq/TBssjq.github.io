@@ -44,6 +44,24 @@ yarn-error.log*
 .parcel-cache/
 .eslintcache
 
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Runtime artifacts
+*.tmp
+.tmp/
+.temp/
+
 # Generated files
 *.html.bak
 *.css.bak

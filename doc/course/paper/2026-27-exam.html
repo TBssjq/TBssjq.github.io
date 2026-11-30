@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26-27 人工智能导论考前模拟卷 · 电子版试卷</title>
+<meta name="description" content="26-27 人工智能导论考前模拟卷电子版：35 道原题、章节分组、标准答案与我的作答对照、页面内置解析与 AI 学伴解析，支持只看错题与打印。">
+<meta name="theme-color" content="#070b1c">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233d5afe'/%3E%3Cstop offset='.5' stop-color='%2300e5ff'/%3E%3Cstop offset='1' stop-color='%23ff2d78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070b1c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='url(%23g)' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%2300e5ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="../assets/study.css?v=20261129a">
+<style>
+/* ===== 试卷页专属样式（不改动 site 既有样式文件） ===== */
+.pp-body { padding-top: var(--nav-h); }
+.pp-main { padding: 28px 0 72px; position: relative; z-index: 1; }
+.pp-wrap { display: block; }
+
+/* —— 卷首 —— */
+.pp-hero {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(61,90,254,.22), transparent 58%),
+    radial-gradient(120% 140% at 100% 0%, rgba(255,45,120,.16), transparent 55%),
+    linear-gradient(180deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-2);
+  padding: 30px 30px 26px;
+  margin-bottom: 26px;
+}
+.pp-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 80% at 85% 110%, rgba(0,229,255,.14), transparent 60%);
+}
+.pp-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--cyan-ink);
+  border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 5px 12px; background: var(--brand-soft);
+}
+.pp-hero h1 {
+  margin: 16px 0 8px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.24;
+  font-weight: 900; letter-spacing: -.01em;
+  background: linear-gradient(96deg, var(--text) 12%, var(--brand) 58%, var(--cyan-ink) 96%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.pp-hero .pp-lead { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.8; max-width: 78ch; }
+.pp-metas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pp-meta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; color: var(--text-2);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 11px; background: color-mix(in oklab, var(--surface) 78%, transparent);
+}
+.pp-meta b { color: var(--text); font-weight: 700; }
+.pp-meta a { color: var(--brand); text-decoration: none; }
+.pp-meta a:hover { text-decoration: underline; }
+
+/* —— 得分统计 —— */
+.pp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.pp-stat {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 84%, transparent);
+  padding: 14px 16px;
+}
+.pp-stat small { display: block; font-size: 11.5px; letter-spacing: .08em; color: var(--text-3); text-transform: uppercase; font-family: var(--font-mono); }
+.pp-stat b { display: block; margin-top: 6px; font-size: 26px; line-height: 1.1; font-weight: 900; letter-spacing: -.02em; }
+.pp-stat b i { font-style: normal; font-size: 14px; font-weight: 600; color: var(--text-3); margin-left: 3px; }
+.pp-stat.is-ok b { color: var(--ok-ink); }
+.pp-stat.is-bad b { color: var(--danger-ink); }
+.pp-stat.is-score b { color: var(--amber-ink); }
+
+.pp-bar { margin-top: 16px; }
+.pp-bar-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-3); margin-bottom: 7px; font-family: var(--font-mono); }
+.pp-bar-track { height: 9px; border-radius: 999px; background: color-mix(in oklab, var(--line) 65%, transparent); overflow: hidden; }
+.pp-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--indigo), var(--cyan) 62%, var(--amber)); box-shadow: 0 0 18px rgba(0,229,255,.45); }
+
+/* —— 布局 —— */
+.pp-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 26px; align-items: start; }
+.pp-side { position: sticky; top: calc(var(--nav-h) + 18px); }
+.pp-toc {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  padding: 14px; box-shadow: var(--shadow-1);
+}
+.pp-toc h2 {
+  margin: 2px 0 10px; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--text-3); font-family: var(--font-mono); font-weight: 600;
+}
+.pp-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pp-toc a {
+  display: flex; align-items: baseline; gap: 8px; justify-content: space-between;
+  padding: 7px 9px; border-radius: var(--radius-sm); text-decoration: none;
+  font-size: 13px; color: var(--text-2); border: 1px solid transparent;
+  transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.pp-toc a span.pp-toc-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-toc a em { font-style: normal; font-size: 11.5px; color: var(--text-3); font-family: var(--font-mono); flex: none; }
+.pp-toc a:hover { background: var(--brand-soft); color: var(--text); }
+.pp-toc a.is-active { background: var(--brand-soft); color: var(--text); border-color: var(--line-2); }
+.pp-toc a.is-active em { color: var(--cyan-ink); }
+.pp-toc .pp-toc-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+/* —— 工具条 —— */
+.pp-toolbar {
+  position: sticky; top: calc(var(--nav-h) + 8px); z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  padding: 9px 12px; margin-bottom: 20px; box-shadow: var(--shadow-1);
+}
+.pp-btn {
+  appearance: none; cursor: pointer; font: inherit; font-size: 13px;
+  color: var(--text-2); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all .18s var(--ease);
+}
+.pp-btn:hover { color: var(--text); border-color: var(--line-2); background: var(--brand-soft); }
+.pp-btn[aria-pressed="true"] { color: #fff; background: linear-gradient(120deg, var(--indigo), #00b4d8); border-color: transparent; box-shadow: 0 6px 18px rgba(61,90,254,.35); }
+.pp-btn .pp-btn-n { font-family: var(--font-mono); font-size: 11.5px; opacity: .85; }
+.pp-select {
+  font: inherit; font-size: 13px; color: var(--text-2);
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 10px; cursor: pointer;
+}
+.pp-toolbar .pp-spacer { flex: 1 1 auto; }
+.pp-toolbar-hint { font-size: 12px; color: var(--text-3); }
+
+/* —— 章节 —— */
+.pp-group { margin: 0 0 30px; scroll-margin-top: calc(var(--nav-h) + 84px); }
+.pp-group-head {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 14px;
+  padding: 0 4px 12px; margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line-2);
+}
+.pp-group-head .pp-glabel {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em;
+  color: var(--pp-hue, var(--brand)); border: 1px solid currentColor;
+  border-radius: 999px; padding: 3px 10px;
+}
+.pp-group-head h2 {
+  margin: 0; font-size: clamp(18px, 2.2vw, 23px); font-weight: 900; letter-spacing: -.01em;
+  color: var(--text);
+}
+.pp-group-head h2 small { font-size: 13px; font-weight: 600; color: var(--text-3); margin-left: 8px; letter-spacing: 0; }
+.pp-group-head .pp-gscore {
+  margin-left: auto; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-3);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+}
+.pp-group-head .pp-gscore b { color: var(--text); }
+
+/* —— 题目卡片 —— */
+.pp-card {
+  position: relative; border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 96%, transparent), color-mix(in oklab, var(--surface-2) 92%, transparent));
+  padding: 18px 20px 16px; margin-bottom: 14px;
+  box-shadow: var(--shadow-1); scroll-margin-top: calc(var(--nav-h) + 84px);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.pp-card:hover { border-color: var(--line-2); box-shadow: var(--shadow-2); }
+.pp-card::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px;
+  background: var(--pp-hue, var(--brand)); opacity: .55;
+}
+.pp-card.is-wrong::before { background: linear-gradient(180deg, var(--danger), var(--magenta)); opacity: .95; }
+.pp-card.is-ok::before { background: linear-gradient(180deg, var(--ok), var(--cyan)); opacity: .9; }
+
+.pp-qhead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pp-qno {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: var(--text); background: color-mix(in oklab, var(--brand) 18%, transparent);
+  border: 1px solid var(--line-2); border-radius: 8px; padding: 3px 9px;
+}
+.pp-qno em { font-style: normal; color: var(--text-3); font-weight: 500; margin-left: 6px; }
+.pp-chip {
+  font-size: 11.5px; border-radius: 999px; padding: 3px 10px;
+  border: 1px solid var(--line); color: var(--text-2); background: color-mix(in oklab, var(--surface) 70%, transparent);
+}
+.pp-chip.is-type { color: var(--info-ink); border-color: color-mix(in oklab, var(--info) 45%, transparent); }
+.pp-chip.is-got { color: var(--ok-ink); border-color: color-mix(in oklab, var(--ok) 45%, transparent); font-family: var(--font-mono); }
+.pp-chip.is-lost { color: var(--danger-ink); border-color: color-mix(in oklab, var(--danger) 45%, transparent); font-family: var(--font-mono); }
+.pp-chip.is-half { color: var(--amber-ink); border-color: color-mix(in oklab, var(--amber) 45%, transparent); font-family: var(--font-mono); }
+.pp-qhead .pp-flag { margin-left: auto; font-size: 12px; color: var(--text-3); font-family: var(--font-mono); }
+
+/* 题干 */
+.pp-stem { font-size: 16px; line-height: 1.92; color: var(--text); font-family: var(--font-body); }
+.pp-stem p { margin: 0 0 8px; }
+.pp-slot {
+  display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 6px;
+  background: color-mix(in oklab, var(--amber) 22%, transparent);
+  border-bottom: 2px solid color-mix(in oklab, var(--amber) 70%, transparent);
+  color: var(--amber-ink); font-weight: 700;
+}
+
+/* 配图 */
+.pp-figs { display: grid; gap: 12px; margin: 14px 0 4px; }
+.pp-fig { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); }
+.pp-fig img { display: block; width: auto; max-width: 100%; max-height: 72vh; height: auto; margin: 0 auto; background: #fff; }
+.pp-fig figcaption { font-size: 12px; color: var(--text-3); padding: 7px 11px; border-top: 1px solid var(--line); font-family: var(--font-mono); }
+.pp-optfigs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+.pp-optfig { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; background: var(--surface-2); display: flex; gap: 8px; align-items: center; }
+.pp-optfig b { font-family: var(--font-mono); font-size: 12px; color: var(--brand); flex: none; width: 16px; }
+.pp-optfig img { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 4px; }
+
+/* 选项 */
+.pp-opts { display: grid; gap: 8px; margin: 14px 0 2px; }
+.pp-opt {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 9px 12px; font-size: 14.5px; line-height: 1.66; color: var(--text-2);
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+}
+.pp-opt .pp-key {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  border: 1px solid var(--line-2); color: var(--text-3);
+}
+.pp-opt.is-hit { border-color: color-mix(in oklab, var(--ok) 60%, transparent); background: color-mix(in oklab, var(--ok) 12%, transparent); color: var(--text); }
+.pp-opt.is-hit .pp-key { background: color-mix(in oklab, var(--ok) 26%, transparent); border-color: transparent; color: var(--ok-ink); }
+.pp-opt.is-picked { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 55%, transparent); }
+.pp-opt.is-badpick { border-color: color-mix(in oklab, var(--danger) 62%, transparent); background: color-mix(in oklab, var(--danger) 12%, transparent); color: var(--text); }
+.pp-opt.is-badpick .pp-key { background: color-mix(in oklab, var(--danger) 26%, transparent); border-color: transparent; color: var(--danger-ink); }
+.pp-opt .pp-tag { font-size: 11px; font-family: var(--font-mono); color: var(--text-3); white-space: nowrap; }
+.pp-opt.is-hit .pp-tag { color: var(--ok-ink); }
+.pp-opt.is-badpick .pp-tag { color: var(--danger-ink); }
+
+/* 答案对照 */
+.pp-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+.pp-ans {
+  border: 1px dashed var(--line-2); border-radius: var(--radius-sm);
+  padding: 10px 12px; background: color-mix(in oklab, var(--surface) 60%, transparent);
+}
+.pp-ans small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); font-family: var(--font-mono); margin-bottom: 5px; }
+.pp-ans b { font-size: 15px; color: var(--text); font-weight: 700; word-break: break-word; }
+.pp-ans.is-right b { color: var(--ok-ink); }
+.pp-ans.is-wrong b { color: var(--danger-ink); }
+.pp-ans .pp-line { display: block; font-size: 14px; color: var(--text); margin-top: 4px; line-height: 1.66; }
+.pp-ans .pp-line i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); margin-right: 6px; }
+
+/* 主观题 */
+.pp-essay-mine { margin-top: 14px; border-left: 3px solid color-mix(in oklab, var(--brand) 60%, transparent); padding: 4px 0 4px 14px; }
+.pp-essay-mine small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); font-family: var(--font-mono); margin-bottom: 6px; }
+.pp-essay-mine p { margin: 0; font-size: 15px; line-height: 1.86; color: var(--text-2); white-space: pre-wrap; }
+
+/* 解析 */
+.pp-exp-wrap { margin-top: 14px; display: grid; gap: 8px; }
+.pp-exp {
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--surface-2) 76%, transparent);
+  overflow: hidden;
+}
+.pp-exp > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 9px;
+  padding: 10px 13px; font-size: 13.5px; font-weight: 700; color: var(--text);
+  user-select: none;
+}
+.pp-exp > summary::-webkit-details-marker { display: none; }
+.pp-exp > summary::after {
+  content: "⌄"; margin-left: auto; color: var(--text-3); font-size: 15px;
+  transition: transform .2s var(--ease);
+}
+.pp-exp[open] > summary::after { transform: rotate(180deg); }
+.pp-exp > summary:hover { background: var(--brand-soft); }
+.pp-exp .pp-exp-tag {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  border: 1px solid currentColor; border-radius: 999px; padding: 1px 7px;
+}
+.pp-exp.is-inner .pp-exp-tag { color: var(--cyan-ink); }
+.pp-exp.is-ai .pp-exp-tag { color: var(--magenta-ink); }
+.pp-exp-body { padding: 2px 15px 15px; border-top: 1px solid var(--line); }
+.pp-exp-body.is-empty { color: var(--text-3); font-size: 13.5px; padding-top: 12px; }
+.pp-ai-h {
+  margin: 14px 0 6px; font-size: 13px; letter-spacing: .04em; color: var(--brand);
+  font-weight: 800; display: flex; align-items: center; gap: 8px;
+}
+.pp-ai-h::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand), var(--cyan)); }
+.pp-ai-sub { margin: 10px 0 4px; font-size: 13.5px; font-weight: 700; color: var(--text); }
+.pp-ai-p { margin: 6px 0; font-size: 14px; line-height: 1.9; color: var(--text-2); font-family: var(--font-body); }
+.pp-inner-p { margin: 8px 0; font-size: 14px; line-height: 1.9; color: var(--text-2); font-family: var(--font-body); white-space: pre-wrap; }
+
+/* 只看错题 */
+.pp-paper.only-wrong .pp-card:not(.is-wrong) { display: none; }
+.pp-paper.only-wrong .pp-group[data-empty="1"] { display: none; }
+
+/* 回顶 */
+.pp-top {
+  position: fixed; right: 22px; bottom: 26px; z-index: 20;
+  width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line-2); background: color-mix(in oklab, var(--surface) 88%, transparent);
+  color: var(--text-2); font-size: 16px; backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-2); opacity: 0; pointer-events: none; transition: all .25s var(--ease);
+}
+.pp-top.is-on { opacity: 1; pointer-events: auto; }
+.pp-top:hover { color: var(--text); border-color: var(--brand); }
+
+.pp-foot { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 12.5px; line-height: 1.9; }
+.pp-foot a { color: var(--brand); text-decoration: none; }
+.pp-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .pp-layout { grid-template-columns: 1fr; }
+  .pp-side { position: static; order: -1; }
+  .pp-toc ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .pp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pp-hero { padding: 22px 18px 20px; }
+  .pp-side { display: none; }
+  .pp-card { padding: 16px 14px 14px; }
+  .pp-opts .pp-opt { grid-template-columns: 24px minmax(0, 1fr); }
+  .pp-opt .pp-tag { display: none; }
+  .pp-toolbar { position: static; }
+  .pp-group-head .pp-gscore { margin-left: 0; }
+}
+
+/* ===== 打印友好 ===== */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  .pp-body { padding-top: 0; }
+  .bg-mesh, .bg-aurora, .bg-grain, .nav, .skip-link, .pp-side, .pp-toolbar, .pp-top, .foot, .pp-foot { display: none !important; }
+  .pp-main { padding: 0; }
+  .pp-hero { border: 1px solid #bbb; background: #fff !important; box-shadow: none; padding: 14px 16px; }
+  .pp-hero h1 { background: none !important; -webkit-text-fill-color: #000 !important; color: #000 !important; }
+  .pp-kicker, .pp-meta, .pp-stat, .pp-group-head .pp-gscore { border-color: #bbb !important; background: #fff !important; color: #222 !important; }
+  .pp-stat b, .pp-stat.is-ok b, .pp-stat.is-bad b, .pp-stat.is-score b { color: #000 !important; }
+  .pp-card, .pp-group { break-inside: avoid; page-break-inside: avoid; }
+  .pp-card { border: 1px solid #bbb !important; background: #fff !important; box-shadow: none !important; margin-bottom: 10px; }
+  .pp-card::before { display: none; }
+  .pp-stem, .pp-opt, .pp-ai-p, .pp-inner-p, .pp-ans b, .pp-ans .pp-line, .pp-essay-mine p { color: #111 !important; }
+  .pp-opt, .pp-ans, .pp-exp, .pp-fig, .pp-optfig { border-color: #bbb !important; background: #fff !important; }
+  .pp-opt.is-hit { border-color: #0a7a52 !important; background: #eefaf4 !important; }
+  .pp-opt.is-badpick { border-color: #c62244 !important; background: #fdeef1 !important; }
+  .pp-ai-h { color: #000 !important; }
+  .pp-exp > summary::after { display: none; }
+  .pp-bar-track, .pp-bar-fill { display: none; }
+  a { color: #000 !important; text-decoration: none !important; }
+}
+</style>
+</head>
+<body class="pp-body">
+<a class="skip-link" href="#paper">跳到试卷正文</a>
+
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="shell">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><span>AI</span></span>
+      <span class="brand-txt"><b>通识学习台</b><small>NEURAL ATLAS</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="../index.html">学习台</a>
+      <a href="#paper" class="is-active" aria-current="page">整卷解析</a>
+      <a href="#ppPaper" id="navWrong">错题</a>
+      <a href="#pp-toc">章节</a>
+    </nav>
+    <div class="nav-right">
+      <a class="back-blog" href="../index.html" aria-label="返回学习台首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>学习台</span>
+      </a>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="切换主题">
+        <span class="theme-dot"></span><span class="theme-label">夜航</span>
+      </button>
+      <button class="icon-btn nav-burger" id="navBurger" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="pp-main">
+  <div class="shell pp-wrap">
+    <section class="pp-hero" id="paper">
+      <span class="pp-kicker">Paper Archive · 2026—27</span>
+      <h1 id="ppTitle">考前模拟卷 · 电子版</h1>
+      <p class="pp-lead" id="ppLead">正在载入试卷数据…</p>
+      <div class="pp-metas" id="ppMetas"></div>
+      <div class="pp-stats" id="ppStats"></div>
+      <div class="pp-bar">
+        <div class="pp-bar-head"><span id="ppBarLabel">得分进度</span><span id="ppBarPct"></span></div>
+        <div class="pp-bar-track"><div class="pp-bar-fill" id="ppBarFill" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <div class="pp-layout">
+      <aside class="pp-side">
+        <nav class="pp-toc" id="pp-toc" aria-label="章节锚点导航">
+          <h2>章节导航</h2>
+          <ol id="ppTocList"></ol>
+        </nav>
+      </aside>
+
+      <div class="pp-content">
+        <div class="pp-toolbar" role="toolbar" aria-label="试卷工具条">
+          <button class="pp-btn" id="ppWrongOnly" type="button" aria-pressed="false">只看错题 <span class="pp-btn-n" id="ppWrongN">0</span></button>
+          <button class="pp-btn" id="ppExpand" type="button">展开全部解析</button>
+          <button class="pp-btn" id="ppCollapse" type="button">收起全部解析</button>
+          <button class="pp-btn" id="ppPrint" type="button">打印 / 导出 PDF</button>
+          <span class="pp-spacer"></span>
+          <label class="pp-toolbar-hint" for="ppJump">跳转题号</label>
+          <select class="pp-select" id="ppJump" aria-label="跳转到指定题号"></select>
+        </div>
+
+        <div class="pp-paper" id="ppPaper"></div>
+
+        <p class="pp-foot">
+          本页数据来自雨课堂试卷页面（<span id="ppSource"></span>）的逐题抓取，页面内置解析与 AI 学伴解析均为原站原文，未做改写；
+          配图已下载至本站 <code>assets/media/img/exam2026/</code>，可离线浏览。
+          返回 <a href="../index.html">通识学习台</a> 继续复习。
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<button class="pp-top" id="ppTop" type="button" aria-label="回到顶部">↑</button>
+
+<script src="../assets/data/paper-2026-27.js?v=20261129a"></script>
+<script>
+(function () {
+  'use strict';
+
+  var PAPER = (window.PAPERS || {})['2026-27'];
+  if (!PAPER) {
+    document.getElementById('ppLead').textContent = '试卷数据未加载：请确认 assets/data/paper-2026-27.js 存在。';
+    return;
+  }
+
+  var TYPE_TEXT = { single: '单选题', blank: '填空题', essay: '简答题' };
+  var AI_HEAD = /^(?:\d+[\.、]\s*)?(知识点识别|题目与选项解析|答题策略指导)$/;
+  var AI_SUB = /^(?:正确(?:选项|填空)分析|用户错误分析|其他错误选项|其他分析|解题路径|常见陷阱|学习建议|参考答案要点)(?:（[^）]*）)?[：:]?$/;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function el(id) { return document.getElementById(id); }
+
+  /* ---------- 卷首 ---------- */
+  el('ppTitle').textContent = PAPER.name;
+  el('ppLead').textContent = '共 ' + PAPER.questionCount + ' 题、满分 ' + PAPER.scoreFull +
+    ' 分，按教材章节分组收录；每题附标准答案、我的作答、页面内置解析与 AI 学伴解析，可只看错题、一键展开或打印成 A4 纸卷。';
+  el('ppMetas').innerHTML = [
+    '采集 <b>' + esc(PAPER.collectedAt) + '</b>',
+    '题型 <b>单选 ' + PAPER.typeStat.single + ' · 填空 ' + PAPER.typeStat.blank + ' · 简答 ' + PAPER.typeStat.essay + '</b>',
+    '分组 <b>' + PAPER.groups.length + ' 组</b>',
+    '来源 <a href="' + esc(PAPER.sourceUrl) + '" target="_blank" rel="noopener">雨课堂试卷页</a>'
+  ].map(function (t) { return '<span class="pp-meta">' + t + '</span>'; }).join('');
+
+  var okCount = 0, scoreGot = 0;
+  PAPER.groups.forEach(function (g) {
+    g.questions.forEach(function (q) {
+      if (q.scoreGot >= q.scoreFull) { okCount++; }
+    });
+    scoreGot += g.scoreGot;
+  });
+  var wrongCount = PAPER.questionCount - okCount;
+  var pct = Math.round(scoreGot / PAPER.scoreFull * 100);
+
+  el('ppStats').innerHTML =
+    '<div class="pp-stat is-score"><small>My Score</small><b>' + scoreGot + '<i>/' + PAPER.scoreFull + '</i></b></div>' +
+    '<div class="pp-stat"><small>Questions</small><b>' + PAPER.questionCount + '<i>题</i></b></div>' +
+    '<div class="pp-stat is-ok"><small>Correct</small><b>' + okCount + '<i>题</i></b></div>' +
+    '<div class="pp-stat is-bad"><small>Wrong</small><b>' + wrongCount + '<i>题</i></b></div>';
+  el('ppBarLabel').textContent = '得分率 ' + pct + '%（' + scoreGot + ' / ' + PAPER.scoreFull + ' 分）';
+  el('ppBarPct').textContent = '错题 ' + wrongCount + ' 题';
+  el('ppBarFill').style.width = pct + '%';
+  el('ppWrongN').textContent = wrongCount;
+  el('ppSource').textContent = PAPER.sourceUrl;
+
+  /* ---------- 解析文本 ---------- */
+  function renderInner(text) {
+    if (!text) { return '<div class="pp-exp-body is-empty">该题在原页面未提供内置解析。</div>'; }
+    var parts = String(text).split(/\n{1,}/).filter(function (l) { return l.trim(); });
+    return '<div class="pp-exp-body">' + parts.map(function (p) {
+      return '<p class="pp-inner-p">' + esc(p) + '</p>';
+    }).join('') + '</div>';
+  }
+
+  function renderAI(text) {
+    if (!text) { return '<div class="pp-exp-body is-empty">本题未采集到 AI 学伴解析。</div>'; }
+    var lines = String(text).split('\n');
+    var html = '<div class="pp-exp-body">';
+    var buf = [];
+    function flush() {
+      if (!buf.length) { return; }
+      html += '<p class="pp-ai-p">' + buf.map(esc).join('<br>') + '</p>';
+      buf = [];
+    }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { flush(); return; }
+      if (AI_HEAD.test(line)) { flush(); html += '<h4 class="pp-ai-h">' + esc(line.replace(/^\d+[\.、]\s*/, '')) + '</h4>'; return; }
+      if (AI_SUB.test(line)) { flush(); html += '<p class="pp-ai-sub">' + esc(line) + '</p>'; return; }
+      buf.push(line);
+    });
+    flush();
+    return html + '</div>';
+  }
+
+  function renderExp(q) {
+    return '<div class="pp-exp-wrap">' +
+      '<details class="pp-exp is-inner"><summary><span class="pp-exp-tag">PAGE</span>页面内置解析</summary>' + renderInner(q.inner) + '</details>' +
+      '<details class="pp-exp is-ai"><summary><span class="pp-exp-tag">AI</span>AI 学伴解析</summary>' + renderAI(q.ai) + '</details>' +
+      '</div>';
+  }
+
+  /* ---------- 题目片段 ---------- */
+  function stemParas(text) {
+    // 题干中的换行来自原页面分行语义；段内可含 pp-slot 标记，故不做整体转义
+    var parts = String(text == null ? '' : text).split('\n').filter(function (l) { return l.trim(); });
+    if (!parts.length) { return '<p>—</p>'; }
+    return parts.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+  }
+
+  function renderFigures(list) {
+    if (!list || !list.length) { return ''; }
+    return '<div class="pp-figs">' + list.map(function (f) {
+      return '<figure class="pp-fig"><img src="../' + esc(f.src) + '" alt="' + esc(f.caption || '原题配图') + '">' +
+        (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure>';
+    }).join('') + '</div>';
+  }
+
+  function renderOptionFigures(list) {
+    if (!list || !list.length) { return ''; }
+    return '<div class="pp-optfigs">' + list.map(function (f) {
+      return '<div class="pp-optfig"><b>' + esc(f.key) + '</b><img src="../' + esc(f.src) + '" alt="候选项 ' + esc(f.key) + '"></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderOptions(q) {
+    if (!q.options || !q.options.length) { return ''; }
+    return '<div class="pp-opts">' + q.options.map(function (o) {
+      var cls = 'pp-opt';
+      var tag = '';
+      if (o.hit) { cls += ' is-hit'; tag = '正确答案'; }
+      if (o.picked) {
+        if (o.hit) { tag = '正确答案 · 我选'; }
+        else { cls += ' is-badpick'; tag = '我的错选'; }
+      }
+      return '<div class="' + cls + '"><span class="pp-key">' + esc(o.key) + '</span>' +
+        '<span class="pp-opt-txt">' + esc(o.text) + '</span>' +
+        '<span class="pp-tag">' + tag + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderAnswers(q) {
+    var right = q.scoreGot >= q.scoreFull;
+    if (q.type === 'essay') {
+      return '<div class="pp-essay-mine"><small>我的作答（得分 ' + q.scoreGot + ' / ' + q.scoreFull + '）</small>' +
+        '<p>' + esc(q.myAnswer || '（未作答）') + '</p></div>' +
+        '<div class="pp-answers">' +
+        '<div class="pp-ans"><small>参考答案方向</small><span class="pp-line">见下方“页面内置解析”，按技术识别、偏见引入环节、价值观理解三个层次展开。</span></div>' +
+        '<div class="pp-ans"><small>本题得分</small><b class="' + (right ? 'is-right' : 'is-wrong') + '">' + q.scoreGot + ' / ' + q.scoreFull + ' 分</b></div>' +
+        '</div>';
+    }
+    if (q.type === 'blank') {
+      var rows = (q.blanks || []).map(function (b) {
+        return '<span class="pp-line"><i>填空' + b.no + '</i>标准答案：<b>' + esc(b.answer) + '</b>　我的作答：' +
+          '<b class="' + (b.answer === b.mine ? 'is-right' : 'is-wrong') + '">' + esc(b.mine || '—') + '</b></span>';
+      }).join('');
+      return '<div class="pp-answers">' +
+        '<div class="pp-ans"><small>标准答案 / 我的作答</small>' + (rows || '<span class="pp-line">—</span>') + '</div>' +
+        '<div class="pp-ans ' + (right ? 'is-right' : 'is-wrong') + '"><small>本题得分</small><b>' + q.scoreGot + ' / ' + q.scoreFull + ' 分</b></div>' +
+        '</div>';
+    }
+    return '<div class="pp-answers">' +
+      '<div class="pp-ans is-right"><small>标准答案</small><b>' + esc(q.answer || '—') + '</b></div>' +
+      '<div class="pp-ans ' + (right ? 'is-right' : 'is-wrong') + '"><small>我的作答</small><b>' + esc(q.myAnswer || '—') + '</b></div>' +
+      '</div>';
+  }
+
+  function scoreChip(q) {
+    var cls = q.scoreGot >= q.scoreFull ? 'is-got' : (q.scoreGot > 0 ? 'is-half' : 'is-lost');
+    return '<span class="pp-chip ' + cls + '">' + q.scoreGot + ' / ' + q.scoreFull + ' 分</span>';
+  }
+
+  function renderQuestion(q, group) {
+    var right = q.scoreGot >= q.scoreFull;
+    var cls = 'pp-card ' + (right ? 'is-ok' : 'is-wrong');
+    var localLabel = group.kind === 'chapter'
+      ? group.label + ' · 第 ' + q.localNo + ' 题'
+      : group.label + ' · 第 ' + q.localNo + ' 题';
+    var html = '<article class="' + cls + '" id="q' + q.gid + '" data-gid="' + q.gid + '">' +
+      '<div class="pp-qhead">' +
+        '<span class="pp-qno">' + (q.gid < 10 ? '0' + q.gid : q.gid) + '<em>' + esc(localLabel) + '</em></span>' +
+        '<span class="pp-chip is-type">' + esc(TYPE_TEXT[q.type] || q.typeLabel) + '</span>' +
+        scoreChip(q) +
+        '<span class="pp-flag">' + (right ? '本题正确' : '本题失分') + '</span>' +
+      '</div>' +
+      '<div class="pp-stem">' + stemParas(q.stem) + '</div>' +
+      renderFigures(q.figures) +
+      (q.type === 'blank' ? renderOptionFigures(q.optionFigures) : '') +
+      renderOptions(q) +
+      renderAnswers(q) +
+      renderExp(q) +
+      '</article>';
+    return html;
+  }
+
+  /* ---------- 章节渲染 ---------- */
+  var paperEl = el('ppPaper');
+  var tocEl = el('ppTocList');
+  var html = [], toc = [];
+
+  PAPER.groups.forEach(function (g) {
+    var qs = g.questions.map(function (q) { return renderQuestion(q, g); }).join('');
+    html.push('<section class="pp-group" id="' + g.id + '" data-group="' + g.id + '" style="--pp-hue:' + esc(g.hue) + '">' +
+      '<div class="pp-group-head">' +
+        '<span class="pp-glabel">' + esc(g.label) + '</span>' +
+        '<h2>' + esc(g.title) + (g.subtitle ? '<small>' + esc(g.subtitle) + '</small>' : '') + '</h2>' +
+        '<span class="pp-gscore">' + g.questions.length + ' 题 · 得分 <b>' + g.scoreGot + '</b> / ' + g.scoreFull + '</span>' +
+      '</div>' + qs + '</section>');
+    toc.push('<li><a href="#' + g.id + '" data-group="' + g.id + '">' +
+      '<span class="pp-toc-t"><span class="pp-toc-dot" style="background:' + esc(g.hue) + '"></span> ' + esc(g.label) + ' ' + esc(g.title) + '</span>' +
+      '<em>' + g.scoreGot + '/' + g.scoreFull + '</em></a></li>');
+  });
+
+  paperEl.innerHTML = html.join('');
+  tocEl.innerHTML = toc.join('');
+
+  /* ---------- 跳转下拉 ---------- */
+  var optHtml = ['<option value="">选择题号…</option>'];
+  PAPER.groups.forEach(function (g) {
+    g.questions.forEach(function (q) {
+      optHtml.push('<option value="q' + q.gid + '">第 ' + q.gid + ' 题 · ' + esc(g.label) + ' · ' + esc(TYPE_TEXT[q.type]) + '</option>');
+    });
+  });
+  el('ppJump').innerHTML = optHtml.join('');
+  el('ppJump').addEventListener('change', function () {
+    var v = this.value;
+    if (!v) { return; }
+    var target = document.getElementById(v);
+    if (target) {
+      paperEl.classList.remove('only-wrong');
+      el('ppWrongOnly').setAttribute('aria-pressed', 'false');
+      if (target.scrollIntoView) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      target.animate && target.animate(
+        [{ boxShadow: '0 0 0 0 rgba(0,229,255,0)' }, { boxShadow: '0 0 0 4px rgba(0,229,255,.35)' }, { boxShadow: '0 0 0 0 rgba(0,229,255,0)' }],
+        { duration: 1400, easing: 'ease-out' });
+    }
+    this.value = '';
+  });
+
+  /* ---------- 只看错题 ---------- */
+  var wrongBtn = el('ppWrongOnly');
+  wrongBtn.addEventListener('click', function () {
+    var on = paperEl.classList.toggle('only-wrong');
+    wrongBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    refreshEmptyGroups();
+  });
+
+  function refreshEmptyGroups() {
+    Array.prototype.forEach.call(paperEl.querySelectorAll('.pp-group'), function (sec) {
+      var visible = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll('.pp-card'), function (c) {
+        if (c.offsetParent !== null || getComputedStyle(c).display !== 'none') { visible++; }
+      });
+      sec.setAttribute('data-empty', visible ? '0' : '1');
+    });
+  }
+  refreshEmptyGroups();
+
+  /* ---------- 顶部导航 · 错题入口 ---------- */
+  var navWrong = document.getElementById('navWrong');
+  if (navWrong) {
+    navWrong.addEventListener('click', function () {
+      if (el('ppWrongOnly').getAttribute('aria-pressed') !== 'true') { el('ppWrongOnly').click(); }
+    });
+  }
+
+  /* ---------- 展开 / 收起 ---------- */
+  el('ppExpand').addEventListener('click', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.pp-exp'), function (d) { d.open = true; });
+  });
+  el('ppCollapse').addEventListener('click', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.pp-exp'), function (d) { d.open = false; });
+  });
+
+  /* ---------- 打印 ---------- */
+  el('ppPrint').addEventListener('click', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.pp-exp'), function (d) { d.open = true; });
+    paperEl.classList.remove('only-wrong');
+    wrongBtn.setAttribute('aria-pressed', 'false');
+    window.setTimeout(function () { window.print(); }, 120);
+  });
+
+  /* ---------- TOC 高亮 ---------- */
+  var tocLinks = Array.prototype.slice.call(tocEl.querySelectorAll('a'));
+  var sections = Array.prototype.slice.call(paperEl.querySelectorAll('.pp-group'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { return; }
+        var id = en.target.id;
+        tocLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-group') === id); });
+      });
+    }, { rootMargin: '-120px 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- 回顶 ---------- */
+  var topBtn = el('ppTop');
+  window.addEventListener('scroll', function () {
+    topBtn.classList.toggle('is-on', window.scrollY > 620);
+  }, { passive: true });
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 主题 ---------- */
+  var KEY = 'ai-course-study-v1';
+  var root = document.documentElement;
+  var themeBtn = el('themeBtn');
+
+  function applyTheme(mode) {
+    var dark = mode !== 'light';
+    root.classList.toggle('dark', dark);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      var lab = themeBtn.querySelector('.theme-label');
+      if (lab) { lab.textContent = dark ? '夜航' : '日读'; }
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute('content', dark ? '#070b1c' : '#f7f2e8'); }
+  }
+  var saved = 'dark';
+  try {
+    var st = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (st && st.theme) { saved = st.theme; }
+  } catch (e) { saved = 'dark'; }
+  applyTheme(saved);
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      saved = root.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(saved);
+      try {
+        var st = JSON.parse(localStorage.getItem(KEY) || '{}');
+        st.theme = saved;
+        localStorage.setItem(KEY, JSON.stringify(st));
+      } catch (e) {}
+    });
+  }
+
+  /* ---------- 移动端导航 ---------- */
+  var burger = el('navBurger'), navLinks = el('navLinks');
+  if (burger && navLinks) {
+    burger.addEventListener('click', function () {
+      var on = navLinks.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  refreshEmptyGroups();
+})();
+</script>
+</body>
+</html>

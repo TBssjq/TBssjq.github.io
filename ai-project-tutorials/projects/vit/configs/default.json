@@ -1,0 +1,35 @@
+{
+  "defaults": {
+    "classes": ["airplane", "automobile", "bird", "cat", "deer"],
+    "image_size": 224,
+    "resize_size": 256,
+    "patch_size": 16,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "num_workers": 0,
+    "seed": 2025,
+    "split_seed": 1107,
+    "occlusion_seed": 3407,
+    "augmentation_seed": 2718,
+    "occlusion_probability": 0.5
+  },
+  "profiles": {
+    "smoke": {
+      "train_per_class": 24,
+      "val_per_class": 8,
+      "test_per_class": 10,
+      "epochs": 2,
+      "batch_size": 8,
+      "learning_rate": 0.0003
+    },
+    "full": {
+      "train_per_class": 400,
+      "val_per_class": 100,
+      "test_per_class": 200,
+      "epochs": 8,
+      "batch_size": 32,
+      "learning_rate": 0.001
+    }
+  }
+}

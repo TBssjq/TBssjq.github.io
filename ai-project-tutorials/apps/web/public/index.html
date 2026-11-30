@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 项目调试台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>AI 项目调试台</a>
+    <span class="local-badge">本机运行</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <p class="side-label">实验项目</p>
+      <nav class="project-nav" aria-label="项目导航">
+        <button class="project-tab is-active" data-project="minigrid"><span>01</span>MiniGrid 强化学习</button>
+        <button class="project-tab" data-project="cnn"><span>02</span>CNN 图像分类</button>
+        <button class="project-tab" data-project="vit"><span>03</span>ViT 遮挡分析</button>
+      </nav>
+      <div class="side-note">
+        <strong>调试范围</strong>
+        <p>网页提交真实 Python 训练与评估任务，日志和结果保存在 runs 目录。</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <section class="hero">
+        <div>
+          <p class="hero-kicker">学习、实验、检查结果</p>
+          <h1>把模型训练过程摊开来看。</h1>
+          <p class="hero-description">选择项目与参数，运行短实验，查看逐回合记录、模型文件和评估图表。</p>
+        </div>
+        <div class="hero-grid" aria-hidden="true"></div>
+      </section>
+
+      <section class="panel" id="minigrid-panel">
+        <div class="panel-heading">
+          <div><p class="section-index">项目 01</p><h2>MiniGrid 强化学习</h2></div>
+          <p>PPO / DQN · 三种奖励 · 固定 20 回合评估</p>
+        </div>
+        <form id="minigrid-form" class="form-grid">
+          <label>实验规模<select name="profile"><option value="smoke">短实验</option><option value="full">完整实验</option></select></label>
+          <label>算法<select name="algorithm"><option>PPO</option><option>DQN</option></select></label>
+          <label>地图<select name="environment"><option value="empty">Empty-5x5</option><option value="doorkey">DoorKey-5x5</option></select></label>
+          <label>奖励方案<select name="reward"><option value="sparse">稀疏奖励</option><option value="step_penalty">步数惩罚</option><option value="potential">距离塑形</option></select></label>
+          <label>随机种子<input name="seed" type="number" min="0" max="1000000" value="0" required></label>
+          <label class="check-label"><input name="suite" type="checkbox">运行全部 36 组实验</label>
+          <button class="primary" type="submit">开始训练</button>
+        </form>
+      </section>
+
+      <section class="panel is-hidden" id="cnn-panel">
+        <div class="panel-heading">
+          <div><p class="section-index">项目 02</p><h2>CNN 图像分类</h2></div>
+          <p>CIFAR-10 · 数据增强 · Dropout 对照</p>
+        </div>
+        <form id="cnn-form" class="form-grid">
+          <label>实验规模<select name="profile"><option value="smoke">短实验</option><option value="full">完整实验</option></select></label>
+          <label>随机种子<input name="seed" type="number" min="0" max="1000000" value="0" required></label>
+          <label class="check-label"><input name="augment" type="checkbox">启用数据增强</label>
+          <label class="check-label"><input name="dropout" type="checkbox">启用 Dropout</label>
+          <button class="primary" type="submit">开始训练</button>
+        </form>
+        <form id="cnn-predict-form" class="inline-form">
+          <h3>识别一张图片</h3>
+          <label>模型路径<input name="model" placeholder="cnn/web-任务标识/smoke_seed0_.../best_model.pt" required></label>
+          <label>选择图片<input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <button type="submit">上传并预测</button>
+        </form>
+      </section>
+
+      <section class="panel is-hidden" id="vit-panel">
+        <div class="panel-heading">
+          <div><p class="section-index">项目 03</p><h2>ViT 遮挡分析</h2></div>
+          <p>预训练骨干 · 冻结训练头 · 10% / 30% 遮挡</p>
+        </div>
+        <form id="vit-form" class="form-grid">
+          <label>实验规模<select name="profile"><option value="smoke">短实验</option><option value="full">完整实验</option></select></label>
+          <label>随机种子<input name="seed" type="number" min="0" max="1000000" value="0" required></label>
+          <label class="check-label"><input name="occlusionAugment" type="checkbox">训练加入遮挡增强</label>
+          <button class="primary" type="submit">开始训练</button>
+        </form>
+        <form id="vit-predict-form" class="inline-form">
+          <h3>测试不同遮挡比例</h3>
+          <label>模型路径<input name="model" placeholder="vit/web-任务标识/best_model.pt" required></label>
+          <label>遮挡比例<select name="occlusion"><option value="0">清晰图片</option><option value="10">遮挡 10%</option><option value="30">遮挡 30%</option></select></label>
+          <label>选择图片<input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <button type="submit">上传并预测</button>
+        </form>
+      </section>
+
+      <section class="results">
+        <div class="results-heading"><h2>任务记录</h2><button id="refresh-jobs" class="quiet" type="button">刷新</button></div>
+        <div id="job-list" class="job-list"><p class="empty">还没有任务。提交一个短实验开始调试。</p></div>
+        <div id="job-detail" class="job-detail is-hidden">
+          <div class="detail-heading"><h3 id="detail-title"></h3><button id="cancel-job" class="danger" type="button">终止任务</button></div>
+          <pre id="job-log" class="console" aria-live="polite"></pre>
+          <div class="files-heading"><h3>结果文件</h3><button id="refresh-files" class="quiet" type="button">刷新文件</button></div>
+          <div id="file-list" class="file-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

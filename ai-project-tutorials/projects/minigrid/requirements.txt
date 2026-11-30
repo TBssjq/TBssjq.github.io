@@ -1,0 +1,7 @@
+gymnasium==1.2.3
+minigrid==3.2.0
+stable-baselines3==2.8.0
+torch==2.7.0
+numpy==2.5.0
+matplotlib==3.11.2
+moviepy==2.2.1

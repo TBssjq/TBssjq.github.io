@@ -1,0 +1,92 @@
+{
+  "project": "MiniGrid 迷宫导航与开门取钥匙",
+  "environments": [
+    {
+      "id": "MiniGrid-Empty-5x5-v0",
+      "short": "empty",
+      "max_steps": 64
+    },
+    {
+      "id": "MiniGrid-DoorKey-5x5-v0",
+      "short": "doorkey",
+      "max_steps": 160
+    }
+  ],
+  "algorithms": ["PPO", "DQN"],
+  "rewards": ["sparse", "step_penalty", "potential"],
+  "seeds": [0, 1, 2],
+  "evaluation": {
+    "episodes": 20,
+    "validation_seed_offset": 10000,
+    "test_seed_offset": 20000,
+    "failure_videos": 3,
+    "success_videos": 1,
+    "video_fps": 8
+  },
+  "policy": {
+    "features_dim": 128
+  },
+  "profiles": {
+    "smoke": {
+      "n_envs": 2,
+      "eval_freq": 256,
+      "timesteps": {
+        "empty": 256,
+        "doorkey": 512
+      },
+      "model_overrides": {
+        "PPO": {
+          "n_steps": 128,
+          "batch_size": 64,
+          "n_epochs": 1
+        },
+        "DQN": {
+          "learning_starts": 32,
+          "train_freq": 1,
+          "gradient_steps": 1,
+          "target_update_interval": 64,
+          "buffer_size": 5000
+        }
+      }
+    },
+    "full": {
+      "n_envs": 4,
+      "eval_freq": 10000,
+      "timesteps": {
+        "empty": 200000,
+        "doorkey": 500000
+      },
+      "model_overrides": {}
+    }
+  },
+  "models": {
+    "PPO": {
+      "learning_rate": 0.0003,
+      "n_steps": 512,
+      "batch_size": 64,
+      "n_epochs": 4,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5
+    },
+    "DQN": {
+      "learning_rate": 0.0005,
+      "buffer_size": 100000,
+      "learning_starts": 1000,
+      "batch_size": 64,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 1000,
+      "exploration_fraction": 0.2,
+      "exploration_final_eps": 0.05,
+      "gamma": 0.99
+    }
+  },
+  "reward_parameters": {
+    "step_cost": 0.01,
+    "potential_scale": 0.2
+  }
+}

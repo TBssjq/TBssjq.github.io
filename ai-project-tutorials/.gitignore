@@ -1,0 +1,11 @@
+runs/
+data/
+**/.data/
+**/.test-output/
+**/.artifacts/
+**/__pycache__/
+**/*.py[cod]
+**/tests/tmp*/
+apps/web/node_modules/
+**/.admin-token
+**/.env
