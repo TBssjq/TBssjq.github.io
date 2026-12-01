@@ -686,6 +686,76 @@
     }).join('');
   }
 
+  /* ============ 讨论区 ============ */
+  var GISCUS = {
+    repo: 'TBssjq/TBssjq.github.io',
+    repoId: 'R_kgDOPdTWEg',
+    category: 'General',
+    categoryId: 'DIC_kwDOPdTWEs4DAcaC',
+    repoUrl: 'https://github.com/TBssjq/TBssjq.github.io'
+  };
+  var giscusThemeWatch = false;
+
+  function giscusTheme() {
+    var light = new URL('../../giscus-light.css', window.location.href).href;
+    var dark = new URL('../../giscus-dark.css', window.location.href).href;
+    return document.documentElement.classList.contains('dark') ? dark : light;
+  }
+
+  function watchGiscusTheme() {
+    if (giscusThemeWatch) return;
+    giscusThemeWatch = true;
+    new MutationObserver(function () {
+      var frame = document.querySelector('iframe.giscus-frame');
+      if (!frame || !frame.contentWindow) return;
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  }
+
+  function mountGiscus() {
+    var host = document.querySelector('.discuss-frame .giscus');
+    if (!host) return;
+    var old = document.querySelector('script[data-giscus-loader]');
+    if (old) old.parentNode.removeChild(old);
+    host.innerHTML = '';
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.setAttribute('data-giscus-loader', '');
+    s.setAttribute('data-repo', GISCUS.repo);
+    s.setAttribute('data-repo-id', GISCUS.repoId);
+    s.setAttribute('data-category', GISCUS.category);
+    s.setAttribute('data-category-id', GISCUS.categoryId);
+    s.setAttribute('data-mapping', 'specific');
+    s.setAttribute('data-term', 'AI 通识学习台 · 讨论区');
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-lang', 'zh-CN');
+    s.setAttribute('data-theme', giscusTheme());
+    s.setAttribute('data-loading', 'lazy');
+    document.body.appendChild(s);
+    watchGiscusTheme();
+  }
+
+  function discuss() {
+    var filePage = window.location.protocol === 'file:';
+    var html = '<div class="shell page"><div class="page-head rv">' +
+      '<div class="page-kicker">DISCUSSION</div><h1 class="page-title">学习台<em>讨论区</em></h1>' +
+      '<p class="page-sub">讨论区由 GitHub Discussions 提供，使用 GitHub 账号登录即可发帖与回复。遇到不懂的题、发现答案有误，或者想交流复习方法，都可以在这里提出来。</p></div>' +
+      '<div class="discuss-bar rv"><p>讨论内容与仓库同步保存，站内直接读写，也可以在 GitHub 中查看全部话题。</p>' +
+      '<div class="q-actions"><a class="btn btn--primary" href="' + GISCUS.repoUrl + '/discussions" target="_blank" rel="noopener">打开 GitHub Discussions</a>' +
+      '<a class="btn btn--ghost" href="#/practice">去刷题</a></div></div>' +
+      (filePage
+        ? '<div class="notice">本地直接打开页面时不会加载讨论区，部署到 GitHub Pages 后自动显示。</div>'
+        : '<div class="discuss-frame rv"><div class="giscus"></div></div>') +
+      '</div>';
+    A.render(html);
+    if (!filePage) mountGiscus();
+  }
+
   /* ============ 搜索 ============ */
   var index = null;
   function buildIndex() {
@@ -800,7 +870,7 @@
   }
 
   window.Views = {
-    home: home, chapters: chapters, chapter: chapter, wrong: wrong, notes: notes, cheats: cheats,
+    home: home, chapters: chapters, chapter: chapter, wrong: wrong, notes: notes, cheats: cheats, discuss: discuss,
     openSearch: openSearch, closeSearch: closeSearch, syncBadge: syncBadge,
     detailDrawer: detailDrawer, noteEditor: noteEditor, chById: chById, typeName: typeName
   };
@@ -813,4 +883,5 @@
   A.addRoute('/wrong', wrong);
   A.addRoute('/notes', notes);
   A.addRoute('/cheats', cheats);
+  A.addRoute('/discuss', discuss);
 })();

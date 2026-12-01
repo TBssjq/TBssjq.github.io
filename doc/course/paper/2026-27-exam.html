@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>26-27 人工智能导论考前模拟卷 · 电子版试卷</title>
-<meta name="description" content="26-27 人工智能导论考前模拟卷电子版：35 道原题、章节分组、标准答案与我的作答对照、页面内置解析与 AI 学伴解析，支持只看错题与打印。">
+<meta name="description" content="26-27 人工智能导论考前模拟卷电子版：35 道原题、章节分组、标准答案、页面内置解析与 AI 学伴解析，支持只看错题与打印。">
 <meta name="theme-color" content="#070b1c">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233d5afe'/%3E%3Cstop offset='.5' stop-color='%2300e5ff'/%3E%3Cstop offset='1' stop-color='%23ff2d78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070b1c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='url(%23g)' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%2300e5ff'/%3E%3C/svg%3E">
@@ -191,11 +191,10 @@
 /* 题干 */
 .pp-stem { font-size: 16px; line-height: 1.92; color: var(--text); font-family: var(--font-body); }
 .pp-stem p { margin: 0 0 8px; }
-.pp-slot {
-  display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 6px;
-  background: color-mix(in oklab, var(--amber) 22%, transparent);
-  border-bottom: 2px solid color-mix(in oklab, var(--amber) 70%, transparent);
-  color: var(--amber-ink); font-weight: 700;
+.pp-blank {
+  display: inline-block; min-width: 4.5em; height: 1.15em; margin: 0 2px;
+  border-bottom: 2px solid color-mix(in oklab, var(--line-2) 80%, transparent);
+  vertical-align: baseline;
 }
 
 /* 配图 */
@@ -223,12 +222,8 @@
 }
 .pp-opt.is-hit { border-color: color-mix(in oklab, var(--ok) 60%, transparent); background: color-mix(in oklab, var(--ok) 12%, transparent); color: var(--text); }
 .pp-opt.is-hit .pp-key { background: color-mix(in oklab, var(--ok) 26%, transparent); border-color: transparent; color: var(--ok-ink); }
-.pp-opt.is-picked { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 55%, transparent); }
-.pp-opt.is-badpick { border-color: color-mix(in oklab, var(--danger) 62%, transparent); background: color-mix(in oklab, var(--danger) 12%, transparent); color: var(--text); }
-.pp-opt.is-badpick .pp-key { background: color-mix(in oklab, var(--danger) 26%, transparent); border-color: transparent; color: var(--danger-ink); }
 .pp-opt .pp-tag { font-size: 11px; font-family: var(--font-mono); color: var(--text-3); white-space: nowrap; }
 .pp-opt.is-hit .pp-tag { color: var(--ok-ink); }
-.pp-opt.is-badpick .pp-tag { color: var(--danger-ink); }
 
 /* 答案对照 */
 .pp-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
@@ -242,11 +237,6 @@
 .pp-ans.is-wrong b { color: var(--danger-ink); }
 .pp-ans .pp-line { display: block; font-size: 14px; color: var(--text); margin-top: 4px; line-height: 1.66; }
 .pp-ans .pp-line i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); margin-right: 6px; }
-
-/* 主观题 */
-.pp-essay-mine { margin-top: 14px; border-left: 3px solid color-mix(in oklab, var(--brand) 60%, transparent); padding: 4px 0 4px 14px; }
-.pp-essay-mine small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); font-family: var(--font-mono); margin-bottom: 6px; }
-.pp-essay-mine p { margin: 0; font-size: 15px; line-height: 1.86; color: var(--text-2); white-space: pre-wrap; }
 
 /* 解析 */
 .pp-exp-wrap { margin-top: 14px; display: grid; gap: 8px; }
@@ -333,10 +323,10 @@
   .pp-card, .pp-group { break-inside: avoid; page-break-inside: avoid; }
   .pp-card { border: 1px solid #bbb !important; background: #fff !important; box-shadow: none !important; margin-bottom: 10px; }
   .pp-card::before { display: none; }
-  .pp-stem, .pp-opt, .pp-ai-p, .pp-inner-p, .pp-ans b, .pp-ans .pp-line, .pp-essay-mine p { color: #111 !important; }
+  .pp-stem, .pp-opt, .pp-ai-p, .pp-inner-p, .pp-ans b, .pp-ans .pp-line { color: #111 !important; }
   .pp-opt, .pp-ans, .pp-exp, .pp-fig, .pp-optfig { border-color: #bbb !important; background: #fff !important; }
   .pp-opt.is-hit { border-color: #0a7a52 !important; background: #eefaf4 !important; }
-  .pp-opt.is-badpick { border-color: #c62244 !important; background: #fdeef1 !important; }
+  .pp-blank { border-bottom-color: #555 !important; }
   .pp-ai-h { color: #000 !important; }
   .pp-exp > summary::after { display: none; }
   .pp-bar-track, .pp-bar-fill { display: none; }
@@ -412,7 +402,7 @@
         <div class="pp-paper" id="ppPaper"></div>
 
         <p class="pp-foot">
-          本页数据来自雨课堂试卷页面（<span id="ppSource"></span>）的逐题抓取，页面内置解析与 AI 学伴解析均为原站原文，未做改写；
+          本页数据来自雨课堂试卷页面（<span id="ppSource"></span>）的逐题抓取，页面内置解析与 AI 学伴解析来自原站，与本人作答相关的内容已删除；
           配图已下载至本站 <code>assets/media/img/exam2026/</code>，可离线浏览。
           返回 <a href="../index.html">通识学习台</a> 继续复习。
         </p>
@@ -448,7 +438,7 @@
   /* ---------- 卷首 ---------- */
   el('ppTitle').textContent = PAPER.name;
   el('ppLead').textContent = '共 ' + PAPER.questionCount + ' 题、满分 ' + PAPER.scoreFull +
-    ' 分，按教材章节分组收录；每题附标准答案、我的作答、页面内置解析与 AI 学伴解析，可只看错题、一键展开或打印成 A4 纸卷。';
+    ' 分，按教材章节分组收录；每题附标准答案、页面内置解析与 AI 学伴解析，可只看错题、一键展开或打印成 A4 纸卷。';
   el('ppMetas').innerHTML = [
     '采集 <b>' + esc(PAPER.collectedAt) + '</b>',
     '题型 <b>单选 ' + PAPER.typeStat.single + ' · 填空 ' + PAPER.typeStat.blank + ' · 简答 ' + PAPER.typeStat.essay + '</b>',
@@ -491,6 +481,7 @@
     var lines = String(text).split('\n');
     var html = '<div class="pp-exp-body">';
     var buf = [];
+    var skipUser = false;
     function flush() {
       if (!buf.length) { return; }
       html += '<p class="pp-ai-p">' + buf.map(esc).join('<br>') + '</p>';
@@ -499,8 +490,18 @@
     lines.forEach(function (raw) {
       var line = raw.trim();
       if (!line) { flush(); return; }
-      if (AI_HEAD.test(line)) { flush(); html += '<h4 class="pp-ai-h">' + esc(line.replace(/^\d+[\.、]\s*/, '')) + '</h4>'; return; }
-      if (AI_SUB.test(line)) { flush(); html += '<p class="pp-ai-sub">' + esc(line) + '</p>'; return; }
+      if (AI_HEAD.test(line)) {
+        skipUser = false; flush();
+        html += '<h4 class="pp-ai-h">' + esc(line.replace(/^\d+[\.、]\s*/, '')) + '</h4>';
+        return;
+      }
+      if (AI_SUB.test(line)) {
+        flush();
+        skipUser = /^用户/.test(line);
+        if (!skipUser) { html += '<p class="pp-ai-sub">' + esc(line) + '</p>'; }
+        return;
+      }
+      if (skipUser || line.indexOf('用户') >= 0 || line.indexOf('我选') >= 0 || line.indexOf('我的') >= 0) { return; }
       buf.push(line);
     });
     flush();
@@ -516,8 +517,10 @@
 
   /* ---------- 题目片段 ---------- */
   function stemParas(text) {
-    // 题干中的换行来自原页面分行语义；段内可含 pp-slot 标记，故不做整体转义
-    var parts = String(text == null ? '' : text).split('\n').filter(function (l) { return l.trim(); });
+    // 题干中的 pp-slot 是原站记录的个人作答，渲染时替换为空白横线
+    var clean = String(text == null ? '' : text)
+      .replace(/<b[^>]*class="pp-slot"[^>]*>[\s\S]*?<\/b>/g, '<span class="pp-blank" aria-label="填空处"></span>');
+    var parts = clean.split('\n').filter(function (l) { return l.trim(); });
     if (!parts.length) { return '<p>—</p>'; }
     return parts.map(function (p) { return '<p>' + p + '</p>'; }).join('');
   }
@@ -543,10 +546,6 @@
       var cls = 'pp-opt';
       var tag = '';
       if (o.hit) { cls += ' is-hit'; tag = '正确答案'; }
-      if (o.picked) {
-        if (o.hit) { tag = '正确答案 · 我选'; }
-        else { cls += ' is-badpick'; tag = '我的错选'; }
-      }
       return '<div class="' + cls + '"><span class="pp-key">' + esc(o.key) + '</span>' +
         '<span class="pp-opt-txt">' + esc(o.text) + '</span>' +
         '<span class="pp-tag">' + tag + '</span></div>';
@@ -556,26 +555,23 @@
   function renderAnswers(q) {
     var right = q.scoreGot >= q.scoreFull;
     if (q.type === 'essay') {
-      return '<div class="pp-essay-mine"><small>我的作答（得分 ' + q.scoreGot + ' / ' + q.scoreFull + '）</small>' +
-        '<p>' + esc(q.myAnswer || '（未作答）') + '</p></div>' +
-        '<div class="pp-answers">' +
+      return '<div class="pp-answers">' +
         '<div class="pp-ans"><small>参考答案方向</small><span class="pp-line">见下方“页面内置解析”，按技术识别、偏见引入环节、价值观理解三个层次展开。</span></div>' +
         '<div class="pp-ans"><small>本题得分</small><b class="' + (right ? 'is-right' : 'is-wrong') + '">' + q.scoreGot + ' / ' + q.scoreFull + ' 分</b></div>' +
         '</div>';
     }
     if (q.type === 'blank') {
       var rows = (q.blanks || []).map(function (b) {
-        return '<span class="pp-line"><i>填空' + b.no + '</i>标准答案：<b>' + esc(b.answer) + '</b>　我的作答：' +
-          '<b class="' + (b.answer === b.mine ? 'is-right' : 'is-wrong') + '">' + esc(b.mine || '—') + '</b></span>';
+        return '<span class="pp-line"><i>填空' + b.no + '</i>标准答案：<b>' + esc(b.answer) + '</b></span>';
       }).join('');
       return '<div class="pp-answers">' +
-        '<div class="pp-ans"><small>标准答案 / 我的作答</small>' + (rows || '<span class="pp-line">—</span>') + '</div>' +
+        '<div class="pp-ans"><small>标准答案</small>' + (rows || '<span class="pp-line">—</span>') + '</div>' +
         '<div class="pp-ans ' + (right ? 'is-right' : 'is-wrong') + '"><small>本题得分</small><b>' + q.scoreGot + ' / ' + q.scoreFull + ' 分</b></div>' +
         '</div>';
     }
     return '<div class="pp-answers">' +
       '<div class="pp-ans is-right"><small>标准答案</small><b>' + esc(q.answer || '—') + '</b></div>' +
-      '<div class="pp-ans ' + (right ? 'is-right' : 'is-wrong') + '"><small>我的作答</small><b>' + esc(q.myAnswer || '—') + '</b></div>' +
+      '<div class="pp-ans ' + (right ? 'is-right' : 'is-wrong') + '"><small>本题得分</small><b>' + q.scoreGot + ' / ' + q.scoreFull + ' 分</b></div>' +
       '</div>';
   }
 

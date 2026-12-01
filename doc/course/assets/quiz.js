@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var A = window.App, esc = A.esc, V = window.Views;
+  var ICON_PREV = '<svg class="q-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+  var ICON_NEXT = '<svg class="q-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   /* ================= 刷题 ================= */
   var P = {
@@ -218,10 +220,10 @@
     var doneCount = P.pool.filter(function (x) { return P.locked[x.key]; }).length;
     var rightCount = P.pool.filter(function (x) { return P.locked[x.key] && A.state.records[x.key] && A.state.records[x.key].ok; }).length;
     return '<div class="rail-head"><h3>练习控制</h3><span class="rail-live"><i></i>LIVE</span></div>' +
-      '<div class="ctrl"><div class="ctrl-label"><span>章节范围</span><span class="ctrl-val">' + P.cfg.chs.size + '/8</span></div>' +
+      '<div class="ctrl"><div class="ctrl-label"><span>章节范围</span><span class="ctrl-val">' + P.cfg.chs.size + '/' + A.CHAPTERS.length + '</span></div>' +
       '<div class="chips" id="cCh">' + A.CHAPTERS.map(function (c) {
         return '<button class="chip' + (P.cfg.chs.has(c.id) ? ' is-on' : '') + '" type="button" data-ch="' + c.id + '" style="--hue:' + c.hue + '">' + c.id + '</button>';
-      }).join('') + '<button class="chip" type="button" data-ch="all">全选</button></div></div>' +
+      }).join('') + '<button class="chip' + (P.cfg.chs.size === A.CHAPTERS.length ? ' is-on' : '') + '" type="button" data-ch="all">全部</button></div></div>' +
 
       '<div class="ctrl"><div class="ctrl-label"><span>本组题量</span><span class="ctrl-val">' + P.pool.length + ' / ' + maxN + '</span></div>' +
       '<input type="range" id="cN" min="1" max="' + maxN + '" value="' + Math.min(P.cfg.n, maxN) + '"></div>' +
@@ -293,14 +295,26 @@
     host.querySelector('#cCh').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var v = b.getAttribute('data-ch');
+      var jumpCh = 0;
       if (v === 'all') {
-        if (P.cfg.chs.size === 8) P.cfg.chs = new Set();
-        else P.cfg.chs = new Set(A.CHAPTERS.map(function (c) { return c.id; }));
+        P.cfg.chs = new Set(A.CHAPTERS.map(function (c) { return c.id; }));
       } else {
         var id = Number(v);
-        if (P.cfg.chs.has(id)) P.cfg.chs.delete(id); else P.cfg.chs.add(id);
+        if (P.cfg.chs.has(id)) {
+          if (P.cfg.chs.size > 1) P.cfg.chs.delete(id);
+          else { A.toast('至少保留一个章节'); return; }
+        } else {
+          P.cfg.chs.add(id);
+          jumpCh = id;
+        }
       }
-      P.fixed = null; rebuild(false); saveSession(); paintRail(); paintQuestion();
+      P.fixed = null;
+      rebuild(false);
+      if (jumpCh) {
+        var pos = P.pool.findIndex(function (item) { return item.ch.id === jumpCh; });
+        if (pos >= 0) P.idx = pos;
+      }
+      saveSession(); paintRail(); paintQuestion();
     });
     host.querySelector('#cN').addEventListener('input', function () {
       P.cfg.n = Number(this.value); P.fixed = null; rebuild(true);
@@ -376,6 +390,53 @@
     A.toast('已导出 ' + P.pool.length + ' 道题');
   }
 
+  function blankBody(locked, rec, picked) {
+    var val = picked == null ? '' : String(picked);
+    var cls = 'blank-row';
+    var flag = '';
+    if (locked && rec) {
+      cls += rec.ok ? ' is-right' : ' is-wrong';
+      flag = rec.ok ? '<span class="opt-flag good">回答正确</span>' : '<span class="opt-flag bad">回答错误</span>';
+    }
+    return '<div class="' + cls + '">' +
+      '<input class="blank-input" id="qBlank" type="text" aria-label="填空答案" value="' + esc(val) + '"' +
+      (locked ? ' disabled' : ' placeholder="输入答案，按 Enter 提交"') + '>' + flag + '</div>';
+  }
+
+  function choiceBody(q, order, picked, locked) {
+    return '<div class="opts" id="qOpts">' + order.map(function (oi, pos) {
+      var L = A.LETTERS[oi];
+      var isPicked = q.type === 'multi' ? (Array.isArray(picked) && picked.indexOf(L) >= 0) : picked === L;
+      var cls = 'opt';
+      if (locked) {
+        if (q.ans.indexOf(L) >= 0) cls += ' is-right';
+        else if (isPicked) cls += ' is-wrong';
+      } else if (isPicked) cls += ' is-picked';
+      return '<button class="' + cls + '" type="button" data-l="' + L + '"' + (locked ? ' disabled' : '') + '>' +
+        '<span class="opt-key">' + A.LETTERS[pos] + '</span><span>' + esc(q.opts[oi]) +
+        (locked && q.ans.indexOf(L) >= 0 ? '<span class="opt-flag good">正确答案</span>' : '') +
+        (locked && isPicked && q.ans.indexOf(L) < 0 ? '<span class="opt-flag bad">你的选择</span>' : '') +
+        '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  function answerActions(x, locked) {
+    if (locked) return '<button class="btn btn--sm" type="button" id="qRetry">重做本题</button>';
+    var q = x.q;
+    var needSubmit = q.type === 'blank' || q.type === 'multi' || !settings().instant;
+    return (needSubmit ? '<button class="btn btn--sm btn--primary" type="button" id="qSubmit">提交答案</button>' : '') +
+      '<button class="btn btn--sm" type="button" id="qReveal">显示答案</button>';
+  }
+
+  function questionBar(x, locked) {
+    return '<div class="q-bar"><div class="q-bar-main">' + answerActions(x, locked) + '</div>' +
+      '<div class="q-bar-nav">' +
+      '<button class="btn btn--sm q-nav-btn" type="button" id="qPrev"' + (P.idx === 0 ? ' disabled' : '') + '>' + ICON_PREV + '<span>上一题</span></button>' +
+      '<button class="btn btn--sm q-nav-btn" type="button" id="qNext"' + (P.idx >= P.pool.length - 1 ? ' disabled' : '') + '><span>下一题</span>' + ICON_NEXT + '</button>' +
+      '<span class="q-progress">' + (P.idx + 1) + ' / ' + P.pool.length + '</span>' +
+      '</div></div>';
+  }
+
   function paintQuestion() {
     var host = document.getElementById('pMain');
     if (!host) return;
@@ -395,31 +456,7 @@
     var rec = A.state.records[x.key];
     var order = P.optOrder[x.key] || q.opts && q.opts.map(function (_, i) { return i; });
 
-    var body = '';
-    if (q.type === 'blank') {
-      var val = picked == null ? '' : String(picked);
-      body = '<div class="blank-row"><input class="blank-input' + (locked ? (rec && rec.ok ? ' is-right' : ' is-wrong') : '') + '" id="qBlank" type="text" value="' + esc(val) + '" placeholder="输入答案后按 Enter"' + (locked ? ' disabled' : '') + '>' +
-        (locked ? '' : '<button class="btn btn--primary" type="button" id="qSubmit">提交</button>') + '</div>';
-    } else {
-      body = '<div class="opts" id="qOpts">' + order.map(function (oi, pos) {
-        var L = A.LETTERS[oi];
-        var isPicked = q.type === 'multi' ? (Array.isArray(picked) && picked.indexOf(L) >= 0) : picked === L;
-        var cls = 'opt';
-        if (locked) {
-          if (q.ans.indexOf(L) >= 0) cls += ' is-right';
-          else if (isPicked) cls += ' is-wrong';
-        } else if (isPicked) cls += ' is-picked';
-        return '<button class="' + cls + '" type="button" data-l="' + L + '"' + (locked ? ' disabled' : '') + '>' +
-          '<span class="opt-key">' + A.LETTERS[pos] + '</span><span>' + esc(q.opts[oi]) +
-          (locked && q.ans.indexOf(L) >= 0 ? '<span class="opt-flag good">正确答案</span>' : '') +
-          (locked && isPicked && q.ans.indexOf(L) < 0 ? '<span class="opt-flag bad">你的选择</span>' : '') +
-          '</span></button>';
-      }).join('') + '</div>' +
-        (!locked && (q.type === 'multi' || !settings().instant)
-          ? '<div class="q-actions"><button class="btn btn--primary" type="button" id="qSubmit">提交答案</button>' +
-            '<span class="q-progress">' + (q.type === 'multi' ? '可多选，选完再提交' : '即时判定已关闭，选完手动提交') + '</span></div>'
-          : '');
-    }
+    var body = q.type === 'blank' ? blankBody(locked, rec, picked) : choiceBody(q, order, picked, locked);
 
     var verdict = '';
     if (locked && rec) {
@@ -450,18 +487,13 @@
       '<span class="pill">' + V.typeName(q.type) + '</span>' +
       '<span class="pill">' + A.fmtScore(A.scoreOf(q, ch)) + ' 分</span>' +
       (A.state.wrong[x.key] ? '<span class="pill pill--danger">错题本</span>' : '') +
-      '</div>' +
+      '<div class="q-tools">' +
+      '<button class="q-tool" type="button" id="qNote">记笔记</button>' +
+      '<a class="q-tool" href="#/chapter/' + ch.id + '">看讲义</a>' +
+      '</div></div>' +
       '<p class="q-stem" data-annotate data-ch="' + ch.id + '">' + esc(q.stem) + '</p>' +
       (q.figure ? '<div class="q-figure prose" data-annotate data-ch="' + ch.id + '">' + q.figure + '</div>' : '') +
-      body + verdict +
-      '<div class="q-actions">' +
-      '<button class="btn btn--sm" type="button" id="qPrev"' + (P.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
-      '<button class="btn btn--sm btn--primary" type="button" id="qNext"' + (P.idx >= P.pool.length - 1 ? ' disabled' : '') + '>下一题</button>' +
-      (locked ? '<button class="btn btn--sm" type="button" id="qRetry">重做本题</button>' : '') +
-      '<button class="btn btn--sm btn--ghost" type="button" id="qNote">记笔记</button>' +
-      '<a class="btn btn--sm btn--ghost" href="#/chapter/' + ch.id + '">看讲义</a>' +
-      '<span class="q-progress">' + (P.idx + 1) + ' / ' + P.pool.length + '</span>' +
-      '</div>' + summary + '</article>';
+      body + verdict + questionBar(x, locked) + summary + '</article>';
 
     A.mathify(host);
     if (window.Terms) window.Terms.annotate(host);
@@ -493,6 +525,8 @@
     }
     var sub = host.querySelector('#qSubmit');
     if (sub) sub.addEventListener('click', function () { commit(x); });
+    var reveal = host.querySelector('#qReveal');
+    if (reveal) reveal.addEventListener('click', function () { revealAnswer(x); });
     var prev = host.querySelector('#qPrev');
     if (prev) prev.addEventListener('click', function () { go(-1); });
     var next = host.querySelector('#qNext');
@@ -544,7 +578,10 @@
   function commit(x) {
     var q = x.q, key = x.key;
     var a = P.answers[key];
-    if (a == null || a === '' || (Array.isArray(a) && !a.length)) { A.toast('先选择一个答案'); return; }
+    if (a == null || a === '' || (Array.isArray(a) && !a.length)) {
+      A.toast(q.type === 'blank' ? '先填写答案' : '先选择答案');
+      return;
+    }
     var ok = A.judge(q, a);
     P.locked[key] = true;
     delete P.cleared[key];
@@ -560,6 +597,33 @@
     if (ok && settings().autoNext && P.idx < P.pool.length - 1) {
       window.setTimeout(function () { if (P.mounted) go(1); }, 700);
     }
+  }
+
+  function revealAnswer(x) {
+    var key = x.key;
+    if (P.locked[key]) return;
+    var prev = {
+      a: P.answers[key], locked: !!P.locked[key], cleared: !!P.cleared[key],
+      rec: A.state.records[key], wrong: A.state.wrong[key]
+    };
+    P.answers[key] = '';
+    P.locked[key] = true;
+    delete P.cleared[key];
+    var r = A.state.records[key];
+    A.state.records[key] = { a: '', ok: false, at: Date.now(), tries: (r ? r.tries : 0) + 1 };
+    var w = A.state.wrong[key];
+    A.state.wrong[key] = { times: (w ? w.times : 0) + 1, last: Date.now() };
+    saveSession();
+    V.syncBadge();
+    paintRail(); paintQuestion();
+    A.toast('已显示本题答案', '撤销', function () {
+      if (prev.rec) A.state.records[key] = prev.rec; else delete A.state.records[key];
+      if (prev.wrong) A.state.wrong[key] = prev.wrong; else delete A.state.wrong[key];
+      if (prev.a === undefined) delete P.answers[key]; else P.answers[key] = prev.a;
+      if (prev.locked) P.locked[key] = true; else delete P.locked[key];
+      if (prev.cleared) P.cleared[key] = true; else delete P.cleared[key];
+      saveSession(); V.syncBadge(); paintRail(); paintQuestion();
+    });
   }
 
   function go(d) {
@@ -885,8 +949,8 @@
       '<div class="ctrl"><div class="ctrl-label"><span>及格线</span><span class="ctrl-val">' + s.pass + ' 分</span></div>' +
       '<input type="range" id="xPass" min="50" max="95" step="5" value="' + s.pass + '"></div>' +
       '<div class="rail-actions">' +
-      '<button class="btn btn--sm" type="button" id="xPrev"' + (s.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
-      '<button class="btn btn--sm" type="button" id="xNext"' + (s.idx >= s.items.length - 1 ? ' disabled' : '') + '>下一题</button>' +
+      '<button class="btn btn--sm q-nav-btn" type="button" id="xPrev"' + (s.idx === 0 ? ' disabled' : '') + '>' + ICON_PREV + '<span>上一题</span></button>' +
+      '<button class="btn btn--sm q-nav-btn" type="button" id="xNext"' + (s.idx >= s.items.length - 1 ? ' disabled' : '') + '><span>下一题</span>' + ICON_NEXT + '</button>' +
       '<button class="btn btn--sm btn--primary btn--wide" type="button" id="xSubmit">交卷判分</button>' +
       '<button class="btn btn--sm btn--danger btn--wide" type="button" id="xQuit">放弃本场</button>' +
       '</div>';
@@ -932,7 +996,8 @@
     var order = s.optOrder[it.key] || (q.opts ? q.opts.map(function (_, i) { return i; }) : []);
     var body;
     if (q.type === 'blank') {
-      body = '<div class="blank-row"><input class="blank-input" id="xBlank" type="text" value="' + esc(it.a == null ? '' : it.a) + '" placeholder="输入答案"></div>';
+      body = '<div class="blank-row">' +
+        '<input class="blank-input" id="xBlank" type="text" aria-label="填空答案" value="' + esc(it.a == null ? '' : it.a) + '" placeholder="输入答案，按 Enter 进入下一题"></div>';
     } else {
       body = '<div class="opts" id="xOpts">' + order.map(function (oi, pos) {
         var L = A.LETTERS[oi];
@@ -949,8 +1014,8 @@
       (it.mark ? '<span class="pill pill--warn">已标记</span>' : '') + '</div>' +
       '<p class="q-stem" data-annotate data-ch="' + ch.id + '">' + esc(q.stem) + '</p>' +
       (q.figure ? '<div class="q-figure prose" data-annotate data-ch="' + ch.id + '">' + q.figure + '</div>' : '') + body +
-      '<div class="q-actions"><button class="btn btn--sm" type="button" id="xPrev2"' + (s.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
-      '<button class="btn btn--sm btn--primary" type="button" id="xNext2"' + (s.idx >= s.items.length - 1 ? ' disabled' : '') + '>下一题</button>' +
+      '<div class="q-actions"><button class="btn btn--sm q-nav-btn" type="button" id="xPrev2"' + (s.idx === 0 ? ' disabled' : '') + '>' + ICON_PREV + '<span>上一题</span></button>' +
+      '<button class="btn btn--sm btn--primary q-nav-btn" type="button" id="xNext2"' + (s.idx >= s.items.length - 1 ? ' disabled' : '') + '><span>下一题</span>' + ICON_NEXT + '</button>' +
       '<button class="btn btn--sm btn--ghost" type="button" id="xSkip">跳过</button>' +
       '<span class="q-progress">' + (s.idx + 1) + ' / ' + s.items.length + '</span></div></article>';
     A.mathify(host);
